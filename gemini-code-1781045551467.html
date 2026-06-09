@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioExplorer: El Fascinante Reino de las Plantas 🌿</title>
+    <style>
+        :root {
+            --forest-green: #15803d;
+            --leaf-green: #22c55e;
+            --light-green: #bbf7d0;
+            --sun-yellow: #facc15;
+            --water-blue: #0ea5e9;
+            --earth-brown: #78350f;
+            --bg-light: #f0fdf4;
+            --text-dark: #166534;
+            --card-bg: rgba(255, 255, 255, 0.9);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: #1e293b;
+            background-image: radial-gradient(var(--light-green) 1px, transparent 1px);
+            background-size: 24px 24px;
+            padding-bottom: 3rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: linear-gradient(135deg, var(--forest-green), var(--leaf-green));
+            color: white;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+
+        @media (min-width: 850px) {
+            main {
+                grid-template-columns: 3fr 2fr;
+            }
+            .full-width {
+                grid-column: span 2;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 2px solid var(--light-green);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(22, 101, 52, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(22, 101, 52, 0.15);
+        }
+
+        .card h2 {
+            font-size: 1.6rem;
+            color: var(--text-dark);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            border-bottom: 3px solid var(--light-green);
+            padding-bottom: 0.5rem;
+        }
+
+        /* BOTÓN DE VIDEO INTEGRADO */
+        .video-box {
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            border: 2px dashed #3b82f6;
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .video-box h3 {
+            color: #1e40af;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .video-btn {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .video-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.6);
+            background: linear-gradient(135deg, #f87171, #ef4444);
+        }
+
+        /* SIMULADOR 1: ANATOMÍA DE LA PLANTA */
+        .plant-anatomy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        @media (max-width: 600px) {
+            .plant-anatomy-grid { grid-template-columns: 1fr; }
+        }
+
+        .plant-graphic {
+            height: 380px;
+            background: linear-gradient(to bottom, #bae6fd 70%, #d97706 70%);
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid #65a30d;
+        }
+
+        /* Dibujo interactivo de la planta con CSS puras */
+        .sun-element {
+            position: absolute;
+            top: 15px; left: 15px;
+            width: 50px; height: 50px;
+            background: var(--sun-yellow);
+            border-radius: 50%;
+            box-shadow: 0 0 20px var(--sun-yellow);
+        }
+
+        .stem-element {
+            position: absolute;
+            bottom: 30%; left: 50%;
+            width: 16px; height: 180px;
+            background: #4ade80;
+            transform: translateX(-50%);
+            border-radius: 4px;
+        }
+
+        .root-element {
+            position: absolute;
+            bottom: 5%; left: 50%;
+            width: 8px; height: 80px;
+            background: #a16207;
+            transform: translateX(-50%);
+            box-shadow: -15px 10px 0 #a16207, 15px 15px 0 #a16207;
+            border-radius: 4px;
+        }
+
+        .leaf-left {
+            position: absolute;
+            bottom: 45%; left: 32%;
+            width: 45px; height: 25px;
+            background: #22c55e;
+            border-radius: 0 25px 0 25px;
+            transform: rotate(-15deg);
+        }
+
+        .leaf-right {
+            position: absolute;
+            bottom: 55%; left: 52%;
+            width: 45px; height: 25px;
+            background: #16a34a;
+            border-radius: 25px 0 25px 0;
+            transform: rotate(15deg);
+        }
+
+        .flower-element {
+            position: absolute;
+            bottom: 72%; left: 50%;
+            width: 40px; height: 40px;
+            background: #f43f5e;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: -20px 0 0 #f43f5e, 20px 0 0 #f43f5e, 0 -20px 0 #f43f5e, 0 20px 0 #f43f5e;
+        }
+        .center-flower {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 20px; height: 20px;
+            background: var(--sun-yellow);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .part-label-btn {
+            display: block;
+            width: 100%;
+            background: white;
+            border: 2px solid var(--leaf-green);
+            color: var(--text-dark);
+            padding: 0.75rem;
+            margin-bottom: 0.6rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            text-align: left;
+            transition: all 0.2s;
+        }
+
+        .part-label-btn:hover {
+            background: var(--light-green);
+            transform: translateX(5px);
+        }
+
+        .part-label-btn.active {
+            background: var(--forest-green);
+            color: white;
+            border-color: var(--forest-green);
+        }
+
+        /* LAB 2: EXPERIMENTO CONDUCCIÓN (APIO) */
+        .experiment-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .beaker-view {
+            height: 300px;
+            background: #f8fafc;
+            border-radius: 15px;
+            position: relative;
+            border: 2px solid #cbd5e1;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .water-fluid {
+            width: 100%;
+            height: 100px;
+            background: rgba(14, 165, 233, 0.3);
+            position: absolute;
+            bottom: 0;
+            transition: background-color 0.5s ease;
+        }
+
+        .celery-stick {
+            width: 40px;
+            height: 220px;
+            background: #86efac;
+            position: relative;
+            z-index: 2;
+            border-radius: 8px 8px 0 0;
+            border: 2px solid #4ade80;
+            bottom: 0;
+        }
+
+        .celery-leaves {
+            position: absolute;
+            top: -25px; left: -15px;
+            width: 70px; height: 30px;
+            background: #4ade80;
+            border-radius: 20px 20px 0 0;
+            box-shadow: -10px 5px 0 #22c55e, 10px 5px 0 #16a34a;
+        }
+
+        .xilema-lines {
+            position: absolute;
+            top: 0; left: 50%;
+            width: 6px; height: 100%;
+            background: rgba(14, 165, 233, 0.6);
+            transform: translateX(-50%);
+        }
+
+        /* LAB 3: FOTOSÍNTESIS */
+        .photosynthesis-zone {
+            background: linear-gradient(to right, #e0f2fe, #f0fdf4);
+            border-radius: 15px;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .chemical-bubble {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: bold;
+            color: white;
+            margin: 0.4rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* BENEFICIOS GRID */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .benefit-box {
+            padding: 1.2rem;
+            border-radius: 12px;
+            border-left: 5px solid var(--leaf-green);
+            background: #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .benefit-box h4 {
+            color: var(--text-dark);
+            margin-bottom: 0.4rem;
+        }
+
+        /* BOTONES DE CONTROL GENERAL */
+        .btn-action {
+            background: var(--water-blue);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 0.5rem;
+            transition: background 0.2s;
+        }
+        .btn-action:hover { background: #0284c7; }
+
+        /* REVISIÓN/EVALUACIÓN */
+        .quiz-box {
+            background: #fff;
+            border: 2px dashed var(--sun-yellow);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .quiz-item {
+            margin-bottom: 1.2rem;
+        }
+
+        .quiz-item p {
+            font-weight: bold;
+            margin-bottom: 0.4rem;
+            color: #334155;
+        }
+
+        .feedback-text {
+            font-size: 0.95rem;
+            color: var(--forest-green);
+            font-style: italic;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>BioExplorer: Viaje al Reino Vegetal 🌱</h1>
+        <p>Aplicación Interactiva Didáctica para Ciencias Naturales - Grado Sexto</p>
+    </header>
+
+    <main>
+        
+        <section class="card full-width">
+            <h2>🎬 Aula Audiovisual</h2>
+            <div class="video-box">
+                <h3>Tulip te enseña las partes de la planta 🌷</h3>
+                <p style="margin-bottom: 1rem; color: #475569;">Haz clic en el siguiente botón interactivo para iniciar la lección animada en video (Duración: 38s):</p>
+                
+                <a href="https://youtu.be/6oMJRzQ02c0" target="_blank" class="video-btn">
+                    ▶️ ¡Reproducir Video de Tulip aquí!
+                </a>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🧩 Actividad 1: La Planta como Sistema</h2>
+            <p style="color: #475569; margin-bottom: 1rem;">Haz clic sobre cada órgano vegetal para inspeccionar su función biológica e interconexión.</p>
+            
+            <div class="plant-anatomy-grid">
+                <div class="plant-graphic">
+                    <div class="sun-element"></div>
+                    <div class="flower-element" id="gfx-flor"><div class="center-flower"></div></div>
+                    <div class="stem-element" id="gfx-tallo"></div>
+                    <div class="leaf-left" id="gfx-hoja1"></div>
+                    <div class="leaf-right" id="gfx-hoja2"></div>
+                    <div class="root-element" id="gfx-raiz"></div>
+                </div>
+
+                <div>
+                    <button class="part-label-btn" onclick="highlightPart('raiz', '🪴 Raíces: Absorción de agua y minerales del suelo, además de fijar firmemente el sistema al sustrato.')">🪴 Raíz</button>
+                    <button class="part-label-btn" onclick="highlightPart('tallo', '🌿 Tallo: La autopista de conducción. Transporta la savia bruta y elaborada a todas las extremidades.')">🌿 Tallo</button>
+                    <button class="part-label-btn" onclick="highlightPart('hojas', '🍃 Hojas: Las fábricas energéticas donde ocurre la fotosíntesis y el intercambio gaseoso.')">🍃 Hojas</button>
+                    <button class="part-label-btn" onclick="highlightPart('flores', '🌼 Flores: Estructuras reproductivas complejas que permiten la formación de frutos y nuevas semillas.')">🌼 Flores</button>
+                    
+                    <div id="anatomy-info" style="margin-top: 1rem; padding: 1rem; background: #f8fafc; border-radius: 10px; font-weight: 500; min-height: 80px; border-left: 4px solid var(--leaf-green);">
+                        Selecciona una parte para leer su función ecológica y biológica.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🧪 Actividad 2: Conducción de Agua (Xilema)</h2>
+            <p style="color: #475569; margin-bottom: 1rem;">Demostración virtual del experimento de clase empleando colorante vegetal concentrado.</p>
+            
+            <div class="beaker-view">
+                <div class="water-fluid" id="beaker-water"></div>
+                <div class="celery-stick">
+                    <div class="celery-leaves" id="celery-l"></div>
+                    <div class="xilema-lines" id="xilema"></div>
+                </div>
+            </div>
+
+            <div style="margin-top: 1rem;">
+                <label style="font-weight: bold; display: block; margin-bottom: 0.5rem;">Añadir Colorante al Vaso:</label>
+                <button class="btn-action" style="background-color: #ef4444;" onclick="tintCelery('#ef4444', 'rgba(239, 68, 68, 0.4)')">🔴 Tinta Roja</button>
+                <button class="btn-action" style="background-color: #2563eb;" onclick="tintCelery('#2563eb', 'rgba(37, 99, 235, 0.4)')">🔵 Tinta Azul</button>
+                <button class="btn-action" style="background-color: #64748b;" onclick="tintCelery('rgba(14, 165, 233, 0.6)', 'rgba(14, 165, 233, 0.3)')">🔄 Reiniciar Agua</button>
+            </div>
+            <p style="font-size: 0.85rem; color: #64748b; margin-top: 0.75rem; font-style: italic;">
+                *Observación didáctica: El colorante viaja por capilaridad a través del tejido conductor llamado xilema hasta teñir las hojas superiores.
+            </p>
+        </section>
+
+        <section class="card full-width">
+            <h2>☀️🧪 La Reacción Química de la Fotosíntesis</h2>
+            <p style="color: #475569; margin-bottom: 1rem;">Las plantas son organismos autótrofos. Capturan elementos inorgánicos del entorno para fabricar energía molecular orgánica.</p>
+            
+            <div class="photosynthesis-zone">
+                <div style="margin-bottom: 1rem; font-weight: bold; color: var(--text-dark);">🌱 Ingredientes que entren (Absorción):</div>
+                <span class="chemical-bubble" style="background-color: #0ea5e9;">💧 Agua ($H_2O$)</span>
+                <span class="chemical-bubble" style="background-color: #64748b;">🌬️ Dióxido de Carbono ($CO_2$)</span>
+                <span class="chemical-bubble" style="background-color: #eab308;">☀️ Luz Solar</span>
+                
+                <div style="margin: 1rem 0; font-size: 1.5rem; text-align: center;">➡️ Reacción en los Cloroplastos ➡️</div>
+                
+                <div style="margin-bottom: 0.5rem; font-weight: bold; color: var(--text-dark);">📦 Productos Obtenidos (Resultados):</div>
+                <span class="chemical-bubble" style="background-color: #22c55e;">🍏 Glucosa (Alimento/Energía)</span>
+                <span class="chemical-bubble" style="background-color: #ec4899;">🌬️ Oxígeno Libre ($O_2$)</span>
+            </div>
+        </section>
+
+        <section class="card full-width">
+            <h2>🖼️ Actividad 3: Beneficios de las Plantas para el Planeta</h2>
+            <p style="color: #475569;">Las plantas sostienen de manera directa el equilibrio ecológico global del planeta Tierra y la vida humana.</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-box">
+                    <h4>🌬️ Ecológicos y Aire</h4>
+                    <p style="font-size: 0.9rem; color: #475569;">Generan el oxígeno respirable y actúan como sumideros naturales reduciendo el exceso de CO2 atmosférico.</p>
+                </div>
+                <div class="benefit-box">
+                    <h4>🍎 Base Alimentaria</h4>
+                    <p style="font-size: 0.9rem; color: #475569;">Son el eslabón primario de las redes tróficas. Proporcionan vegetales, frutas, celulosa y granos.</p>
+                </div>
+                <div class="benefit-box">
+                    <h4>🌿 Medicina y Bienestar</h4>
+                    <p style="font-size: 0.9rem; color: #475569;">Albergan compuestos moleculares esenciales para fármacos tradicionales y tratamientos curativos.</p>
+                </div>
+                <div class="benefit-box">
+                    <h4>🪨 Conservación del Suelo</h4>
+                    <p style="font-size: 0.9rem; color: #475569;">Las redes radiculares evitan la erosión ocasionada por lluvias torrenciales y fijan los nutrientes.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card full-width">
+            <h2>🧾 Repaso y Evaluación de Comprensión</h2>
+            <p style="color: #475569; margin-bottom: 1rem;">Pon a prueba tus conocimientos adquiridos en la sesión didáctica respondiendo estas tres preguntas claves.</p>
+            
+            <div class="quiz-box">
+                <div class="quiz-item">
+                    <p>1. ¿Qué parte se encarga principalmente de captar la luz del sol y hacer la fotosíntesis?</p>
+                    <button class="btn-action" style="background: #94a3b8;" onclick="checkAns('ans1', '¡Correcto! Las hojas contienen cloroplastos ricos en clorofila para captar luz solar.')">Las Hojas</button>
+                    <button class="btn-action" style="background: #94a3b8;" onclick="checkAns('ans1', 'Incorrecto. Las raíces fijan y absorben agua, pero no realizan la fotosíntesis.')">Las Raíces</button>
+                    <div id="ans1" class="feedback-text"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p>2. ¿Cuál es el gas vital liberado al ambiente como desecho de la fotosíntesis?</p>
+                    <button class="btn-action" style="background: #94a3b8;" onclick="checkAns('ans2', 'Incorrecto. El dióxido de carbono es absorbido por la planta, no liberado.')">Dióxido de Carbono</button>
+                    <button class="btn-action" style="background: #94a3b8;" onclick="checkAns('ans2', '¡Excelente! El oxígeno es liberado purificando el aire de nuestra atmósfera.')">Oxígeno</button>
+                    <div id="ans2" class="feedback-text"></div>
+                </div>
+
+                <div class="quiz-item">
+                    <p>3. ¿Cómo se llama el tejido interno que transporta el agua tintada en el experimento?</p>
+                    <button class="btn-action" style="background: #94a3b8;" onclick="checkAns('ans3', '¡Correcto! El xilema conduce el agua y sales minerales desde la raíz de forma ascendente.')">Xilema</button>
+                    <button class="btn-action" style="background: #94a3b8;" onclick="checkAns('ans3', 'Incorrecto. El floema se encarga de repartir los azúcares ya digeridos.')">Floema</button>
+                    <div id="ans3" class="feedback-text"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>BioExplorer 🌿 | Aplicación interactiva de ciencias para educación secundaria (2026).</p>
+    </footer>
+
+    <script>
+        // --- RESALTAR ANATOMÍA ---
+        function highlightPart(partId, description) {
+            // Reiniciar opacidades de gráficos
+            document.getElementById('gfx-raiz').style.opacity = '1';
+            document.getElementById('gfx-tallo').style.opacity = '1';
+            document.getElementById('gfx-flor').style.opacity = '1';
+            document.getElementById('gfx-hoja1').style.opacity = '1';
+            document.getElementById('gfx-hoja2').style.opacity = '1';
+
+            const infoBox = document.getElementById('anatomy-info');
+            infoBox.innerText = description;
+
+            // Efecto visual de enfoque en el dibujo de la planta
+            if(partId === 'raiz') {
+                document.getElementById('gfx-tallo').style.opacity = '0.3';
+                document.getElementById('gfx-flor').style.opacity = '0.3';
+                document.getElementById('gfx-hoja1').style.opacity = '0.3';
+                document.getElementById('gfx-hoja2').style.opacity = '0.3';
+            } else if (partId === 'tallo') {
+                document.getElementById('gfx-raiz').style.opacity = '0.3';
+                document.getElementById('gfx-flor').style.opacity = '0.3';
+                document.getElementById('gfx-hoja1').style.opacity = '0.3';
+                document.getElementById('gfx-hoja2').style.opacity = '0.3';
+            } else if (partId === 'hojas') {
+                document.getElementById('gfx-raiz').style.opacity = '0.3';
+                document.getElementById('gfx-tallo').style.opacity = '0.3';
+                document.getElementById('gfx-flor').style.opacity = '0.3';
+            } else if (partId === 'flores') {
+                document.getElementById('gfx-raiz').style.opacity = '0.3';
+                document.getElementById('gfx-tallo').style.opacity = '0.3';
+                document.getElementById('gfx-hoja1').style.opacity = '0.3';
+                document.getElementById('gfx-hoja2').style.opacity = '0.3';
+            }
+        }
+
+        // --- EXPERIMENTO DE CONDUCCIÓN (APIO TINTADO) ---
+        function tintCelery(fluidColor, waterBg) {
+            document.getElementById('beaker-water').style.backgroundColor = waterBg;
+            document.getElementById('xilema').style.backgroundColor = fluidColor;
+            document.getElementById('celery-l').style.backgroundColor = fluidColor;
+        }
+
+        // --- SISTEMA DE RESPUESTAS ---
+        function checkAns(boxId, feedback) {
+            const el = document.getElementById(boxId);
+            el.innerText = feedback;
+            el.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
